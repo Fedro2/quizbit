@@ -44,6 +44,25 @@ def load_learning_set(path):
         print("Could not load the CSV:", error)
         return None
 
+def save_learning_set(name, questions):
+    if not questions:
+        print("An empty learning set cannot be saved.")
+        return
+
+    try:
+        SETS_FOLDER.mkdir(exist_ok=True)
+        path = SETS_FOLDER / (name + ".csv")
+
+        with open(path, "w", newline="") as file:
+            writer = csv.writer(file)
+            writer.writerow(["question", "answer"])
+            writer.writerows(questions)
+
+        print("Learning set saved.")
+
+    except OSError as error:
+        print("Could not save the learning set:", error)
+
 def select_learning_set():
     print("Selecting a saved learning set is not available yet.")
 
