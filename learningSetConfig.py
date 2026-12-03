@@ -64,8 +64,55 @@ def save_learning_set(name, questions):
         print("Could not save the learning set:", error)
 
 def select_learning_set():
-    print("Selecting a saved learning set is not available yet.")
+    files = sorted(SETS_FOLDER.glob("*.csv"))
 
+    if not files:
+        print("There are no saved learning sets.")
+        return
+
+    for number, path in enumerate(files, start=1):
+        print(f"{number}. {path.stem}")
+
+    while True:
+        choice = input("Choose a learning set: ").strip()
+
+        try:
+            number = int(choice)
+        except ValueError:
+            print("Please enter a listed number.")
+            continue
+
+        if 1 <= number <= len(files):
+            path = files[number - 1]
+            questions = load_learning_set(path)
+
+            if questions is not None:
+                learning_set_menu(path.stem, questions)
+
+            return
+
+        print("Please enter a listed number.")
+
+def learning_set_menu(name, questions):
+    while True:
+        print(f"\nLearning set: {name}")
+        print("1. Start learning session")
+        print("2. Add a question")
+        print("3. Edit a question")
+        print("4. Delete a question")
+        print("5. Save")
+        print("6. Return to main menu")
+
+        choice = input("Choose an option: ").strip()
+
+        if choice in ["1", "2", "3", "4"]:
+            print("Coming soon...")
+        elif choice == "5":
+            save_learning_set(name, questions)
+        elif choice == "6":
+            return
+        else:
+            print("Please choose a number from 1 to 6.")
 
 def create_learning_set():
     print("Creating a new learning set is not available yet.")

@@ -12,7 +12,7 @@ def main():
         choice = input("Choose an option: ").strip()
 
         if choice == "1":
-            "select learning set function"
+            learningSetConfig.select_learning_set()
         elif choice == "2":
             "create learning set function"
         elif choice == "3":
