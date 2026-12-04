@@ -69,6 +69,8 @@ def start_learning_session(questions):
     correct = 0
     incorrect = 0
 
+    print("\nEnter /quit to leave or /restart to start again.")
+
     while remaining:
         print(
             f"\nMastered: {correct}/{size} | "
@@ -77,18 +79,26 @@ def start_learning_session(questions):
 
         pair = remaining[0]
         print(pair[0])
+        answer = input("Your answer: ").strip()
 
-        while True:
-            answer = input("Your answer: ").strip()
+        if answer.lower() == "/quit":
+            show_summary(correct, incorrect, size)
+            return
 
-            if answer.lower() == "/quit":
-                show_summary(correct, incorrect, size)
-                return
+        if answer.lower() == "/restart":
+            remaining = selected.copy()
 
-            if answer:
-                break
+            if order == "2":
+                random.shuffle(remaining)
 
+            correct = 0
+            incorrect = 0
+            print("Session restarted.")
+            continue
+
+        if not answer:
             print("Please enter an answer.")
+            continue
 
         if check_answer(answer, pair[1]):
             print("Correct!")
