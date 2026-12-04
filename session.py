@@ -1,3 +1,5 @@
+import random
+
 def choose_session_size(total):
     while True:
         choice = input(
@@ -18,13 +20,35 @@ def choose_session_size(total):
 
         print(f"Please choose a number from 1 to {total}.")
 
+def choose_question_order():
+    while True:
+        print("\n1. File order")
+        print("2. Random order")
+
+        choice = input("Choose question order: ").strip()
+
+        if choice in ["1", "2"]:
+            return choice
+
+        print("Please choose 1 or 2.")
+
+
+def select_session_questions(questions, size, order):
+    selected = questions.copy()
+
+    if order == "2":
+        random.shuffle(selected)
+
+    return selected[:size]
+
 def start_learning_session(questions):
     if not questions:
         print("The learning set is empty.")
         return
 
     size = choose_session_size(len(questions))
-    selected = questions[:size]
+    order = choose_question_order()
+    selected = select_session_questions(questions, size, order)
 
     for pair in selected:
         print("\n" + pair[0])
