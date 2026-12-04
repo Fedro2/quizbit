@@ -14,7 +14,7 @@ def main():
         if choice == "1":
             learningSetConfig.select_learning_set()
         elif choice == "2":
-            "create learning set function"
+            learningSetConfig.create_learning_set()
         elif choice == "3":
             "import learning setfunction"
         elif choice == "4":

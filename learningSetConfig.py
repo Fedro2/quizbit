@@ -114,9 +114,23 @@ def learning_set_menu(name, questions):
         else:
             print("Please choose a number from 1 to 6.")
 
-def create_learning_set():
-    print("Creating a new learning set is not available yet.")
+def choose_set_name():
+    while True:
+        name = input("Learning set name: ").strip()
 
+        if not name:
+            print("The name cannot be empty.")
+        elif "/" in name or "\\" in name:
+            print("The name cannot contain path separators.")
+        elif (SETS_FOLDER / (name + ".csv")).exists():
+            print("A saved set with this name already exists.")
+        else:
+            return name
+
+def create_learning_set():
+    name = choose_set_name()
+    questions = []
+    learning_set_menu(name, questions)
 
 def import_learning_set():
     print("Importing a CSV is not available yet.")
