@@ -16,7 +16,7 @@ def main():
         elif choice == "2":
             learningSetConfig.create_learning_set()
         elif choice == "3":
-            "import learning setfunction"
+            learningSetConfig.import_learning_set()
         elif choice == "4":
             print("Goodbye!")
             break

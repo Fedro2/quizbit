@@ -222,4 +222,11 @@ def create_learning_set():
     learning_set_menu(name, questions)
 
 def import_learning_set():
-    print("Importing a CSV is not available yet.")
+    path = input("CSV file path: ").strip()
+    questions = load_learning_set(path)
+
+    if questions is None:
+        return
+
+    name = choose_set_name()
+    learning_set_menu(name, questions)
