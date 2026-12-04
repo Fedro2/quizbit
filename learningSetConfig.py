@@ -1,4 +1,5 @@
 import csv
+import session
 from pathlib import Path
 
 
@@ -194,7 +195,7 @@ def learning_set_menu(name, questions):
         elif choice == "4":
             delete_question(questions)
         elif choice == "1":
-            print("This feature is not available yet.")
+            session.start_learning_session(questions)
         elif choice == "5":
             save_learning_set(name, questions)
         elif choice == "6":
