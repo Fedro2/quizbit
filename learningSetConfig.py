@@ -93,6 +93,31 @@ def select_learning_set():
 
         print("Please enter a listed number.")
 
+def enter_question_and_answer():
+    while True:
+        question = input("Question: ").strip()
+
+        if question:
+            break
+
+        print("The question cannot be empty.")
+
+    while True:
+        answer = input("Answer: ").strip()
+
+        if not answer:
+            print("The answer cannot be empty.")
+        elif answer.lower() in ["/quit", "/restart"]:
+            print("This answer is reserved for a session command.")
+        else:
+            return [question, answer]
+
+
+def add_question(questions):
+    qa = enter_question_and_answer()
+    questions.append(qa)
+    print("Question added.")
+
 def learning_set_menu(name, questions):
     while True:
         print(f"\nLearning set: {name}")
@@ -105,7 +130,9 @@ def learning_set_menu(name, questions):
 
         choice = input("Choose an option: ").strip()
 
-        if choice in ["1", "2", "3", "4"]:
+        if choice == "2":
+            add_question(questions)
+        elif choice in ["1", "3", "4"]:
             print("Coming soon...")
         elif choice == "5":
             save_learning_set(name, questions)
