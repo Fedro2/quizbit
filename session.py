@@ -49,8 +49,10 @@ def start_learning_session(questions):
     size = choose_session_size(len(questions))
     order = choose_question_order()
     selected = select_session_questions(questions, size, order)
+    remaining = selected.copy()
 
-    for pair in selected:
+    while remaining:
+        pair = remaining[0]
         print("\n" + pair[0])
 
         while True:
@@ -66,8 +68,12 @@ def start_learning_session(questions):
 
         if check_answer(answer, pair[1]):
             print("Correct!")
+            remaining.pop(0)
         else:
             print(f"Incorrect. The correct answer is: {pair[1]}")
+            remaining.append(remaining.pop(0))
+
+    print("\nSession completed!")
 
 def check_answer(answer, stored_answer):
     return answer.strip().lower() == stored_answer.strip().lower()
