@@ -41,6 +41,21 @@ def select_session_questions(questions, size, order):
 
     return selected[:size]
 
+def show_summary(correct, incorrect, total):
+    attempts = correct + incorrect
+    accuracy = 0.0
+
+    if attempts > 0:
+        accuracy = correct / attempts * 100
+
+    print("\nSession summary")
+    print(f"Correct attempts: {correct}")
+    print(f"Incorrect attempts: {incorrect}")
+    print(f"Total attempts: {attempts}")
+    print(f"Questions mastered: {correct}")
+    print(f"Questions remaining: {total - correct}")
+    print(f"Accuracy: {accuracy:.1f}%")
+
 def start_learning_session(questions):
     if not questions:
         print("The learning set is empty.")
@@ -51,14 +66,23 @@ def start_learning_session(questions):
     selected = select_session_questions(questions, size, order)
     remaining = selected.copy()
 
+    correct = 0
+    incorrect = 0
+
     while remaining:
+        print(
+            f"\nMastered: {correct}/{size} | "
+            f"Remaining: {len(remaining)}/{size}"
+        )
+
         pair = remaining[0]
-        print("\n" + pair[0])
+        print(pair[0])
 
         while True:
             answer = input("Your answer: ").strip()
 
             if answer.lower() == "/quit":
+                show_summary(correct, incorrect, size)
                 return
 
             if answer:
@@ -68,12 +92,15 @@ def start_learning_session(questions):
 
         if check_answer(answer, pair[1]):
             print("Correct!")
+            correct += 1
             remaining.pop(0)
         else:
             print(f"Incorrect. The correct answer is: {pair[1]}")
+            incorrect += 1
             remaining.append(remaining.pop(0))
 
     print("\nSession completed!")
+    show_summary(correct, incorrect, size)
 
 def check_answer(answer, stored_answer):
     return answer.strip().lower() == stored_answer.strip().lower()
