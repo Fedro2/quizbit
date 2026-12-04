@@ -52,4 +52,22 @@ def start_learning_session(questions):
 
     for pair in selected:
         print("\n" + pair[0])
-        input("Your answer: ")
+
+        while True:
+            answer = input("Your answer: ").strip()
+
+            if answer.lower() == "/quit":
+                return
+
+            if answer:
+                break
+
+            print("Please enter an answer.")
+
+        if check_answer(answer, pair[1]):
+            print("Correct!")
+        else:
+            print(f"Incorrect. The correct answer is: {pair[1]}")
+
+def check_answer(answer, stored_answer):
+    return answer.strip().lower() == stored_answer.strip().lower()
