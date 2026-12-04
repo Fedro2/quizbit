@@ -153,6 +153,28 @@ def edit_question(questions):
     questions[index] = enter_question_and_answer()
     print("Question updated.")
 
+def delete_question(questions):
+    index = select_question(questions)
+
+    if index is None:
+        return
+
+    print("Question:", questions[index][0])
+    print("Answer:", questions[index][1])
+
+    while True:
+        choice = input("Delete this pair? (y/n): ").strip().lower()
+
+        if choice in ["", "y"]:
+            questions.pop(index)
+            print("Question deleted.")
+            return
+        elif choice == "n":
+            print("Deletion cancelled.")
+            return
+        else:
+            print("Please enter y or n.")
+
 def learning_set_menu(name, questions):
     while True:
         print(f"\nLearning set: {name}")
@@ -169,7 +191,9 @@ def learning_set_menu(name, questions):
             add_question(questions)
         elif choice == "3":
             edit_question(questions)
-        elif choice in ["1", "4"]:
+        elif choice == "4":
+            delete_question(questions)
+        elif choice == "1":
             print("This feature is not available yet.")
         elif choice == "5":
             save_learning_set(name, questions)
