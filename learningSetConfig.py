@@ -118,6 +118,41 @@ def add_question(questions):
     questions.append(qa)
     print("Question added.")
 
+def select_question(questions):
+    if not questions:
+        print("The learning set is empty.")
+        return
+
+    for number, pair in enumerate(questions, start=1):
+        print(f"{number}. Q: {pair[0]} — A: {pair[1]}")
+
+    while True:
+        choice = input("Choose a question, or press Enter to cancel: ").strip()
+
+        if choice == "":
+            return
+
+        try:
+            number = int(choice)
+        except ValueError:
+            print("Please enter a listed number.")
+            continue
+
+        if 1 <= number <= len(questions):
+            return number - 1
+
+        print("Please enter a listed number.")
+
+
+def edit_question(questions):
+    index = select_question(questions)
+
+    if index is None:
+        return
+
+    questions[index] = enter_question_and_answer()
+    print("Question updated.")
+
 def learning_set_menu(name, questions):
     while True:
         print(f"\nLearning set: {name}")
@@ -132,8 +167,10 @@ def learning_set_menu(name, questions):
 
         if choice == "2":
             add_question(questions)
-        elif choice in ["1", "3", "4"]:
-            print("Coming soon...")
+        elif choice == "3":
+            edit_question(questions)
+        elif choice in ["1", "4"]:
+            print("This feature is not available yet.")
         elif choice == "5":
             save_learning_set(name, questions)
         elif choice == "6":
